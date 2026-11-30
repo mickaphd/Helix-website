@@ -111,7 +111,7 @@
                 <details id="privacy" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Do my data leave my Mac?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">No. Helix works entirely on your Mac, without an account, a cloud or any telemetry. Its only connections are a daily check on GitHub for a newer version, and the updates you choose to install.</p>
+                        <p itemprop="text">No. Helix works entirely on your Mac, without an account, a cloud or any telemetry. Its only connections are a check on GitHub for a newer version when it opens, and the updates you choose to install.</p>
                     </div>
                 </details>
 
@@ -146,7 +146,7 @@
                 <details id="reliable" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Can I trust the results?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">That was priority number one. Rather than rewriting statistics from scratch, Helix relies on tools that have proven themselves and are accepted by the scientific community: every result is computed by R, the reference for statistics, running inside the app through webR. Choosing R was the first decision, and Helix was built around it. On top of that, an automated test suite checks every analysis and graph against R.</p>
+                        <p itemprop="text">That was priority number one. Rather than rewriting statistics from scratch, Helix relies on tools that have proven themselves and are accepted by the scientific community: every result is computed by R, the reference for statistics, running inside the app through webR. Choosing R was the first decision, and Helix was built around it. On top of that, an automated test suite checks every analysis and graph against R, and against 36 certified datasets from the NIST (the U.S. National Institute of Standards and Technology), the reference used to validate statistical software.</p>
                     </div>
                 </details>
 
@@ -175,6 +175,20 @@
                     </div>
                 </details>
 
+                <details id="annotate" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary itemprop="name">Can I annotate my graphs?</summary>
+                    <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text">Yes. Every graph has a drawing bar with lines, arrows, rectangles, ellipses and text, to mark a treatment period, point to a result or label a region. Your annotations are saved in the project and exported with the graph.</p>
+                    </div>
+                </details>
+
+                <details id="prism-files" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary itemprop="name">Can Helix open GraphPad Prism files?</summary>
+                    <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text">No, and it isn’t planned. Helix takes inspiration from the tools scientists know, Prism included, but it isn’t meant to copy them, and reading another app’s files isn’t a path I want to take, out of respect for the work behind it. To bring your data into Helix, copy your values from Prism, Excel or Numbers and paste them into a table. And since Helix is open source, anyone is free to build on it.</p>
+                    </div>
+                </details>
+
                 <details id="file-format" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">What is a .hlx file? Am I locked in?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
@@ -185,7 +199,7 @@
                 <details id="updates" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">How do I update Helix?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Helix updates itself. It checks once a day, asks before installing a new version, and relaunches with your projects. You can also check yourself with Helix › Check for Updates… See what changed in the <a href="https://github.com/mickaphd/Helix/releases">release notes</a>.</p>
+                        <p itemprop="text">Helix updates itself. It checks when it opens, asks before installing a new version, and relaunches with your projects. You can also check yourself with Helix › Check for Updates… See what changed in the <a href="https://github.com/mickaphd/Helix/releases">release notes</a>.</p>
                     </div>
                 </details>
 
