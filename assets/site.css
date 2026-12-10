@@ -16,7 +16,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; }
 
 body {
     background: var(--bg);
@@ -138,7 +138,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 650; letter-spacing: -0
 
 /* Features showcase */
 
-.showcase { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
+.showcase { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
 .stage { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
 .stage img { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 1300; object-fit: cover; object-position: top left; transition: opacity 0.2s; }
 .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
@@ -285,7 +285,7 @@ footer { border-top: 1px solid var(--border); margin-top: 72px; padding: 40px 0 
 
 @media (max-width: 900px) {
     .engines, .cards { grid-template-columns: 1fr; }
-    .showcase { grid-template-columns: 1fr; gap: 28px; }
+    .showcase { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .showcase-text { position: static; }
 }
 
