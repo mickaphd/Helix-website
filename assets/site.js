@@ -1,21 +1,21 @@
 const lightbox = document.querySelector('.lightbox');
 if (lightbox) {
     const image = lightbox.querySelector('img');
-    const shots = [...document.querySelectorAll('.shot img')];
+    const shots = [...document.querySelectorAll('.shot img, .thumb img')];
     const count = document.createElement('p');
     count.className = 'lb-count';
     lightbox.append(count);
     let current = 0;
     const show = (index) => {
         current = (index + shots.length) % shots.length;
-        image.src = shots[current].src;
+        image.src = shots[current].dataset.full || shots[current].src;
         image.alt = shots[current].alt;
         count.textContent = (current + 1) + ' / ' + shots.length;
     };
-    shots.forEach((source, index) => source.closest('.shot').addEventListener('click', () => {
-        show(index);
-        lightbox.showModal();
-    }));
+    const open = (index) => { show(index); lightbox.showModal(); };
+    shots.forEach((source, index) => source.closest('.shot')?.addEventListener('click', () => open(index)));
+    const stage = document.querySelector('.stage');
+    stage?.addEventListener('click', () => open(shots.indexOf(document.querySelector('.thumb.active img'))));
     const step = (delta) => (event) => { event.stopPropagation(); show(current + delta); };
     lightbox.querySelector('.lb-prev').addEventListener('click', step(-1));
     lightbox.querySelector('.lb-next').addEventListener('click', step(1));
@@ -51,6 +51,21 @@ if (lightbox) {
         lightbox.close();
     });
 }
+
+// Features showcase: a thumbnail shows its screenshot on the stage and its text beside it.
+const stageImage = document.querySelector('.stage img');
+document.querySelectorAll('.thumb').forEach((thumb) => thumb.addEventListener('click', () => {
+    const source = thumb.querySelector('img');
+    document.querySelectorAll('.thumb').forEach((other) => {
+        other.classList.toggle('active', other === thumb);
+        other.setAttribute('aria-pressed', other === thumb);
+    });
+    document.querySelectorAll('.panel').forEach((panel) => { panel.hidden = panel.id !== thumb.getAttribute('aria-controls'); });
+    const full = source.dataset.full;
+    stageImage.srcset = full.replace('.webp', '-1000.webp') + ' 1000w, ' + full + ' 2000w';
+    stageImage.src = full;
+    stageImage.alt = source.alt;
+}));
 
 const versionSlots = document.querySelectorAll('[data-latest-version]');
 if (versionSlots.length) {

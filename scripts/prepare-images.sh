@@ -1,5 +1,5 @@
 #!/bin/sh
-# Converts captures/*.png into resources/screenshots/*.webp (2000 px and 1000 px wide),
+# Converts captures/*.png into resources/screenshots/*.webp (2000, 1000 and 400 px wide),
 # and rebuilds resources/og-image.png from captures/01-overview.png.
 # Needs: brew install webp ffmpeg
 set -e
@@ -8,8 +8,10 @@ cd "$(dirname "$0")/.."
 for png in captures/*.png; do
     [ -e "$png" ] || { echo "No PNG in captures/"; exit 1; }
     name=$(basename "$png" .png)
+    [ "$name" = bmc-cover ] && continue
     cwebp -quiet -q 86 -m 6 -resize 2000 0 "$png" -o "resources/screenshots/$name.webp"
     cwebp -quiet -q 82 -m 6 -resize 1000 0 "$png" -o "resources/screenshots/$name-1000.webp"
+    cwebp -quiet -q 80 -m 6 -resize 400 0 "$png" -o "resources/screenshots/$name-400.webp"
     echo "✓ $name"
 done
 

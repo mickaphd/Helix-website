@@ -3,12 +3,12 @@
   "redirects": [
     {
       "source": "/install",
-      "destination": "/#download",
+      "destination": "https://github.com/mickaphd/Helix/releases/latest",
       "permanent": true
     },
     {
       "source": "/install/",
-      "destination": "/#download",
+      "destination": "https://github.com/mickaphd/Helix/releases/latest",
       "permanent": true
     }
   ],

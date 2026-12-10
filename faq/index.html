@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Helix FAQ: free statistics and graphs app for Mac</title>
-    <meta name="description" content="Answers about Helix, the free, open-source alternative to GraphPad Prism for Mac: requirements, privacy, statistical tests (ANOVA, mixed models, survival), exporting graphs, citing Helix, updates.">
+    <meta name="description" content="Answers about Helix, the free, open-source alternative to GraphPad Prism for Mac: requirements, privacy, statistical tests (ANOVA, mixed models, survival), summary data, figures, exporting graphs, citing Helix, updates.">
     <meta name="robots" content="max-image-preview:large">
     <meta name="theme-color" content="#030303">
     <link rel="canonical" href="https://www.helix-desktop.com/faq/">
@@ -62,7 +62,7 @@
                 <details id="free" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Is Helix really free?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Yes. Helix is free and open source, under the GPL-3.0 license: no account, no subscription, no paid version. If it saves you time, you can <a href="https://www.buymeacoffee.com/mickaphd">buy me a coffee</a>.</p>
+                        <p itemprop="text">Yes. Helix is free and open source, under the GNU AGPL-3.0 license: no account, no subscription, no paid version. If it saves you time, you can <a href="https://www.buymeacoffee.com/mickaphd">buy me a coffee</a>.</p>
                     </div>
                 </details>
 
@@ -91,6 +91,24 @@
                     <summary itemprop="name">Why is Helix built with Tauri and not Swift?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
                         <p itemprop="text">Helix’s two engines are web technologies: R runs through <a href="https://github.com/r-wasm/webr">webR</a> (R compiled to WebAssembly) and the graphs are drawn by Plotly, a JavaScript library. <a href="https://tauri.app">Tauri</a> runs them in macOS’s own web engine, inside a small native shell written in Rust. Unlike Electron, it doesn’t ship a whole browser, so Helix stays light and fast, with real Mac menus and shortcuts.</p>
+                    </div>
+                </details>
+
+                <details id="size" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary itemprop="name">Why does Helix take about 55 MB?</summary>
+                    <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p>Mostly because R comes inside: a whole statistics software, ready to run with nothing else to install. Roughly, in the app:</p>
+                            <div class="sizes" role="img" aria-label="R: about 37 MB, R packages: about 11 MB, the Mac app and Helix’s own code: about 7 MB, Plotly: about 1 MB">
+                                <span style="flex: 37" class="s-r"></span><span style="flex: 11" class="s-pkg"></span><span style="flex: 7" class="s-app"></span><span style="flex: 1.2" class="s-plotly"></span>
+                            </div>
+                            <ul class="sizes-legend">
+                                <li><i class="s-r"></i><b>R</b>, through webR: about 37 MB</li>
+                                <li><i class="s-pkg"></i><b>R packages</b> (Matrix, survival, lattice): about 11 MB</li>
+                                <li><i class="s-app"></i><b>The Mac app and Helix’s own code</b> (tables, assistants, graphs, figures): about 7 MB</li>
+                                <li><i class="s-plotly"></i><b>Plotly</b>, which draws the graphs: about 1 MB</li>
+                            </ul>
+                        </div>
                     </div>
                 </details>
 
@@ -125,21 +143,21 @@
                 <details id="excel" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Can I use my data from Excel?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Yes: copy your values in Excel or Numbers and paste them into a Helix table. Copying from Helix to a spreadsheet works too.</p>
+                        <p itemprop="text">Yes: copy your values in Excel or Numbers and paste them into a Helix table. Copying from Helix to a spreadsheet works too, and Paste Transposed (⌘T) turns a copied column into a row. Numbers typed with a decimal comma are spotted and converted to points in one click.</p>
                     </div>
                 </details>
 
                 <details id="sample" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Is there an example to get started?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Yes: Help › Sample Project opens a ready-made project with many kinds of tables, analyses and graphs to explore.</p>
+                        <p itemprop="text">Yes: Help › Sample Project opens a ready-made project to explore: eleven tables, their analyses, eighteen graphs sized as a paper’s panels, and two ready figures.</p>
                     </div>
                 </details>
 
                 <details id="tests" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Which statistical tests does Helix offer?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Descriptive statistics, normality tests (Shapiro-Wilk) and outliers (ROUT, Grubbs); t tests (unpaired, Welch, paired, ratio, lognormal), Mann-Whitney and Wilcoxon, with effect sizes; one-way, Welch’s and repeated-measures ANOVA, mixed-effects models, Kruskal-Wallis and Friedman, with multiple comparisons (Tukey, Dunnett, Šidák, Holm-Šidák, Fisher’s LSD, Games-Howell, Dunn…); two-way ANOVA and multiple t tests; Pearson and Spearman correlation; linear, nonlinear (dose-response 3PL, 4PL and 5PL, growth, decay, Michaelis-Menten), logistic and multiple regression; standard curve interpolation, as for an ELISA; area under the curve; survival analysis (Kaplan-Meier, log-rank, hazard ratios, Cox regression); chi-square and Fisher’s exact test, with relative risk, odds ratio, sensitivity and specificity. Guided assistants help you pick the right one. This is a foundation, not a finished list: if a test you need is missing, say so in the <a href="https://github.com/mickaphd/Helix/discussions">Discussions</a>.</p>
+                        <p itemprop="text">Descriptive statistics, normality tests (Shapiro-Wilk) and outliers (ROUT, Grubbs); t tests (unpaired, Welch, paired, ratio, lognormal), Mann-Whitney and Wilcoxon, with effect sizes; one-way, Welch’s and repeated-measures ANOVA, mixed-effects models, Kruskal-Wallis and Friedman, with multiple comparisons (Tukey, Dunnett, Šidák, Holm-Šidák, Fisher’s LSD, Games-Howell, Dunn…); two-way ANOVA and multiple t tests; Pearson and Spearman correlation; linear, nonlinear (dose-response 3PL, 4PL and 5PL, growth, decay, Michaelis-Menten), logistic and multiple regression; standard curve interpolation, as for an ELISA; area under the curve; survival analysis (Kaplan-Meier, log-rank, hazard ratios, Cox regression); chi-square and Fisher’s exact test, with relative risk, odds ratio, sensitivity and specificity. Most of them also work on summary data, when you only have each group’s mean, SD (or SEM) and N. Guided assistants help you pick the right one. This is a foundation, not a finished list: if a test you need is missing, say so in the <a href="https://github.com/mickaphd/Helix/discussions">Discussions</a>.</p>
                     </div>
                 </details>
 
@@ -155,8 +173,7 @@
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
                         <div itemprop="text">
                             <p>Helix has a permanent DOI on Zenodo, <a href="https://doi.org/10.5281/zenodo.24156418">10.5281/zenodo.24156418</a>, which always leads to the latest version. In your methods, you can write:</p>
-                            <p class="quote">“Statistical analyses and graphs were made with Helix (version X; https://doi.org/10.5281/zenodo.24156418), which computes its statistics with R.”</p>
-                            <p>Replace X with the version you used (Helix › About Helix). Since every result comes from R, it’s good practice to cite R too.</p>
+                            <p class="quote">“Statistical analyses were performed in R (version 4.6; R Core Team, 2026) through Helix (version X; https://doi.org/10.5281/zenodo.24156418), also used for the graphs.”</p>
                         </div>
                     </div>
                 </details>
@@ -164,7 +181,21 @@
                 <details id="export" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">How do I export my graphs for a paper?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Export as PNG at 150, 300 or 600 dpi, SVG or JPG, with a white or transparent background, or copy and paste the graph anywhere. You can set exact sizes, or resize a graph by dragging an axis.</p>
+                        <p itemprop="text">Export as PDF, SVG, PNG, JPEG or TIFF (at 150, 300 or 600 dpi), with a white or transparent background, or copy and paste the graph anywhere. PDFs are made by macOS: sharp at any size, with selectable text, at their true printed size. Graphs are drawn in Arial, so an exported SVG opens as drawn in Illustrator, Inkscape or Pixelmator. You can set exact sizes, or resize a graph by dragging an axis.</p>
+                    </div>
+                </details>
+
+                <details id="figures" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary itemprop="name">Can I make multi-panel figures?</summary>
+                    <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text">Yes. A figure puts graphs from the whole project together on an A4 or Letter page, each one always up to date with its data. Add images next to them (a blot, a micrograph, a diagram), line everything up with magnets, draw panel letters, arrows and boxes, and export the page as PDF, SVG, PNG, JPEG or TIFF.</p>
+                    </div>
+                </details>
+
+                <details id="summary-data" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary itemprop="name">Can I analyze data when I only have means and SDs?</summary>
+                    <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text">Yes. A Column, Grouped or XY table can hold each data set’s mean, SD (or SEM) and N instead of its values, as when you take numbers from a paper. These tables get their graphs, with error bars as SD, SEM or 95% CI, and their tests: t tests, one-way and two-way ANOVA with every comparison, multiple t tests, regressions, standard curves, correlation and area under the curve.</p>
                     </div>
                 </details>
 
@@ -178,7 +209,7 @@
                 <details id="annotate" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Can I annotate my graphs?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Yes. Every graph has a drawing bar with lines, arrows, rectangles, ellipses and text, to mark a treatment period, point to a result or label a region. Your annotations are saved in the project and exported with the graph.</p>
+                        <p itemprop="text">Yes. Every graph has a drawing bar with lines, arrows, rectangles, ellipses and text, to mark a treatment period, point to a result or label a region. Shapes can also sit behind the data, for a shaded area under the points. Your annotations are saved in the project and exported with the graph.</p>
                     </div>
                 </details>
 
@@ -238,7 +269,7 @@
                 </nav>
             </div>
             <p class="legal">
-                © 2026 mickaphd · Helix is free software, licensed under the <a href="https://github.com/mickaphd/Helix/blob/main/LICENSE">GPL-3.0</a>.<br>
+                © 2026 mickaphd · Helix is free software, licensed under the <a href="https://github.com/mickaphd/Helix/blob/main/LICENSE">GNU AGPL-3.0</a>.<br>
                 GraphPad Prism is a trademark of GraphPad Software, LLC. Helix is an independent project, not affiliated with or endorsed by GraphPad Software.
             </p>
         </div>
