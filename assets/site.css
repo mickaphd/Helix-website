@@ -77,7 +77,7 @@ a { color: inherit; text-underline-offset: 3px; }
 
 .fineprint { color: var(--text-faint); font-size: 0.88rem; margin-top: 14px; }
 .fineprint [data-latest-version]::after { content: " · "; }
-.fineprint .soon { display: block; margin-top: 4px; color: var(--text-muted); }
+.fineprint .also { display: block; margin-top: 4px; color: var(--text-muted); }
 
 /* Home */
 
@@ -262,12 +262,12 @@ footer { border-top: 1px solid var(--border); margin-top: 72px; padding: 40px 0 
 /* Helix in numbers */
 
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px 18px; }
+.stat { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px 18px; }
 .stat .label { color: var(--text-muted); font-size: 0.9rem; }
 .stat .value { font-size: 2.6rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .stat .value small { font-size: 1rem; font-weight: 400; color: var(--text-muted); letter-spacing: 0; }
-.stat .note { color: var(--text-faint); font-size: 0.82rem; margin-bottom: 22px; }
-.chart { position: relative; }
+.stat .note { white-space: pre-line; color: var(--text-faint); font-size: 0.82rem; margin-bottom: 22px; }
+.chart { position: relative; margin-top: auto; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart .axis { fill: var(--text-faint); font-size: 12px; }
 .chart .gridline { stroke: rgba(255, 255, 255, 0.06); stroke-width: 1; }

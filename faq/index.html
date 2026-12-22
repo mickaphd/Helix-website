@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Helix FAQ: free statistics and graphs app for Mac, soon Windows</title>
-    <meta name="description" content="Answers about Helix, the free GraphPad Prism alternative for Mac, soon Windows: requirements, privacy, statistical tests, figures, exports, citing Helix.">
+    <title>Helix FAQ: free statistics and graphs app for macOS and Windows</title>
+    <meta name="description" content="Answers about Helix, the free GraphPad Prism alternative for macOS and Windows: requirements, privacy, statistical tests, figures, exports, citing Helix.">
     <meta name="robots" content="max-image-preview:large">
     <meta name="theme-color" content="#030303">
     <link rel="canonical" href="https://www.helix-desktop.com/faq/">
@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="Helix">
     <meta property="og:url" content="https://www.helix-desktop.com/faq/">
     <meta property="og:title" content="Helix FAQ">
-    <meta property="og:description" content="Answers about Helix, the free, open-source and private alternative to GraphPad Prism for macOS, and soon Windows 11.">
+    <meta property="og:description" content="Answers about Helix, the free, open-source and private alternative to GraphPad Prism for macOS and Windows.">
     <meta property="og:image" content="https://www.helix-desktop.com/resources/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@
                 <details id="what-is-helix" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">What is Helix?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Helix is a Mac app, with a Windows version on its way, to organize, analyze and visualize scientific data, from raw numbers to publication-ready graphs. It’s a free, open-source and private alternative to GraphPad Prism: each table holds its own analyses and graphs, which update as soon as the data change.</p>
+                        <p itemprop="text">Helix is an app for macOS and Windows to organize, analyze and visualize scientific data, from raw numbers to publication-ready graphs. It’s a free, open-source and private alternative to GraphPad Prism: each table holds its own analyses and graphs, which update as soon as the data change.</p>
                     </div>
                 </details>
 
@@ -67,9 +67,9 @@
                 </details>
 
                 <details id="requirements" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                    <summary itemprop="name">Which Macs does Helix run on?</summary>
+                    <summary itemprop="name">Which computers does Helix run on?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Any Mac with macOS 13.3 (Ventura) or later. There are two downloads: <code>aarch64</code> for Apple Silicon (M1 and later) and <code>x64</code> for Intel Macs. Not sure which one you have? Apple menu › About This Mac shows your chip.</p>
+                        <p itemprop="text">Macs with macOS 13.3 (Ventura) or later, and PCs with Windows 11 (64-bit). On a Mac, download the <code>aarch64.dmg</code> file for Apple Silicon (M1 and later) or <code>x64.dmg</code> for Intel: Apple menu › About This Mac shows your chip. On Windows, download <code>x64-setup.exe</code> to install Helix, or <code>x64-portable.zip</code> to run it without installing. They are all in the <a href="https://github.com/mickaphd/Helix/releases/latest">latest release</a>.</p>
                     </div>
                 </details>
 
@@ -83,14 +83,14 @@
                 <details id="windows-linux" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Is there a Windows or Linux version?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Windows is coming: a Windows 11 version of Helix is in development, planned with Helix 1.2.0, free and open source like the Mac version. Until then, Helix runs on macOS 13.3 or later. Its arrival will be announced in the <a href="https://github.com/mickaphd/Helix/releases">release notes</a>. A Linux version isn’t planned for now.</p>
+                        <p itemprop="text">Yes, for Windows 11: a first test version is in the <a href="https://github.com/mickaphd/Helix/releases/latest">latest release</a>, free and open source like the macOS one. Take <code>x64-setup.exe</code> to install it, or <code>x64-portable.zip</code> to run it without installing (Windows may ask you to confirm the first time). PDF export isn’t there yet; SVG, PNG, JPEG and TIFF work. The official Windows version comes with Helix 1.2.0. A Linux version isn’t planned for now.</p>
                     </div>
                 </details>
 
                 <details id="tauri" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Why is Helix built with Tauri and not Swift?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Helix’s two engines are web technologies: R runs through <a href="https://github.com/r-wasm/webr">webR</a> (R compiled to WebAssembly) and the graphs are drawn by Plotly, a JavaScript library. <a href="https://tauri.app">Tauri</a> runs them in macOS’s own web engine, inside a small native shell written in Rust. Unlike Electron, it doesn’t ship a whole browser, so Helix stays light and fast, with real Mac menus and shortcuts.</p>
+                        <p itemprop="text">Two of Helix’s engines are web technologies: R runs through <a href="https://github.com/r-wasm/webr">webR</a> (R compiled to WebAssembly) and the graphs are drawn by Plotly, a JavaScript library. <a href="https://tauri.app">Tauri</a> runs them in the system’s own web engine, on macOS and on Windows, inside a small native shell written in Rust. Unlike Electron, it doesn’t ship a whole browser, so Helix stays light and fast, with native menus and shortcuts.</p>
                     </div>
                 </details>
 
@@ -99,13 +99,13 @@
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
                         <div itemprop="text">
                             <p>Mostly because R comes inside: a whole statistics software, ready to run with nothing else to install. Roughly, in the app:</p>
-                            <div class="sizes" role="img" aria-label="R: about 37 MB, R packages: about 11 MB, the Mac app and Helix’s own code: about 7 MB, Plotly: about 1 MB">
+                            <div class="sizes" role="img" aria-label="R: about 37 MB, R packages: about 11 MB, the desktop app and Helix’s own code: about 7 MB, Plotly: about 1 MB">
                                 <span style="flex: 37" class="s-r"></span><span style="flex: 11" class="s-pkg"></span><span style="flex: 7" class="s-app"></span><span style="flex: 1.2" class="s-plotly"></span>
                             </div>
                             <ul class="sizes-legend">
                                 <li><i class="s-r"></i><b>R</b>, through webR: about 37 MB</li>
                                 <li><i class="s-pkg"></i><b>R packages</b> (Matrix, survival, lattice): about 11 MB</li>
-                                <li><i class="s-app"></i><b>The Mac app and Helix’s own code</b> (tables, assistants, graphs, figures): about 7 MB</li>
+                                <li><i class="s-app"></i><b>The desktop app and Helix’s own code</b> (tables, assistants, graphs, figures): about 7 MB</li>
                                 <li><i class="s-plotly"></i><b>Plotly</b>, which draws the graphs: about 1 MB</li>
                             </ul>
                         </div>
@@ -115,35 +115,35 @@
                 <details id="ai" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Is Helix made with AI?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Partly, and openly. Most of Helix, by size, is two open-source engines I didn’t write: <a href="https://github.com/r-wasm/webr">webR</a>, which brings R to the app, and <a href="https://plotly.com/javascript/">Plotly</a>, which draws the graphs. My job is everything around them: the tables, the guided assistants, the graph settings and the Mac app itself. I build it with Claude Code, Anthropic’s AI coding assistant, which spends an unreasonable amount of time auditing and optimizing the code, and running the tests that check every analysis against R. It never complains, never sleeps, and would refactor the whole app for breakfast if I let it! One thing it never does is copy: Helix takes inspiration from the tools scientists already know, but it is written from scratch, with no code taken or reverse-engineered from any other software. The whole history is <a href="https://github.com/mickaphd/Helix/commits/main">public on GitHub</a>, so anyone can check.</p>
+                        <p itemprop="text">Partly, and openly. Most of Helix, by size, is two open-source engines I didn’t write: <a href="https://github.com/r-wasm/webr">webR</a>, which brings R to the app, and <a href="https://plotly.com/javascript/">Plotly</a>, which draws the graphs. My job is everything around them: the tables, the guided assistants, the graph settings and the desktop app itself. I build it with Claude Code, Anthropic’s AI coding assistant, which spends an unreasonable amount of time auditing and optimizing the code, and running the tests that check every analysis against R. It never complains, never sleeps, and would refactor the whole app for breakfast if I let it! One thing it never does is copy: Helix takes inspiration from the tools scientists already know, but it is written from scratch, with no code taken or reverse-engineered from any other software. The whole history is <a href="https://github.com/mickaphd/Helix/commits/main">public on GitHub</a>, so anyone can check.</p>
                     </div>
                 </details>
 
                 <details id="safe" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Is Helix safe to install?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Helix is signed and notarized by Apple, so macOS knows where it comes from and has checked it. Its code is public on <a href="https://github.com/mickaphd/Helix">GitHub</a>, and each download is built by GitHub directly from that public code. Want to double-check? Feel free to drop the DMG on <a href="https://www.virustotal.com">VirusTotal</a>, which scans it with dozens of antivirus engines.</p>
+                        <p itemprop="text">Yes. Its code is public on <a href="https://github.com/mickaphd/Helix">GitHub</a>, and each download is built by GitHub directly from that public code. On macOS, Helix is also signed and notarized by Apple, so your Mac knows where it comes from and has checked it (the Windows version isn’t signed, so Windows may ask you to confirm the first time). Want to double-check? Feel free to drop the file you downloaded on <a href="https://www.virustotal.com">VirusTotal</a>, which scans it with dozens of antivirus engines.</p>
                     </div>
                 </details>
 
                 <details id="privacy" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                    <summary itemprop="name">Do my data leave my Mac?</summary>
+                    <summary itemprop="name">Do my data leave my computer?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">No. Helix works entirely on your Mac, without an account, a cloud or any telemetry. Its only connections are a check on GitHub for a newer version when it opens, and the updates you choose to install.</p>
+                        <p itemprop="text">No. Helix works entirely on your computer, without an account, a cloud or any telemetry. Its only connections are a check on GitHub for a newer version when it opens, and the updates you choose to install.</p>
                     </div>
                 </details>
 
                 <details id="offline" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Does Helix work offline?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Yes. Analyses and graphs run entirely on your Mac. An internet connection is only used to check for a newer version and to download the updates you accept.</p>
+                        <p itemprop="text">Yes. Analyses and graphs run entirely on your computer. An internet connection is only used to check for a newer version and to download the updates you accept.</p>
                     </div>
                 </details>
 
                 <details id="excel" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Can I use my data from Excel?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Yes: copy your values in Excel or Numbers and paste them into a Helix table. Copying from Helix to a spreadsheet works too, and Paste Transposed (⌘T) turns a copied column into a row. Numbers typed with a decimal comma are spotted and converted to points in one click.</p>
+                        <p itemprop="text">Yes: copy your values in Excel or Numbers and paste them into a Helix table. Copying from Helix to a spreadsheet works too, and Paste Transposed (⌘T, or Ctrl+T on Windows) turns a copied column into a row. Numbers typed with a decimal comma are spotted and converted to points in one click.</p>
                     </div>
                 </details>
 
@@ -157,7 +157,7 @@
                 <details id="sample" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Is there an example to get started?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Yes: Help › Sample Project opens a ready-made project to explore: eleven tables, their analyses, eighteen graphs sized as a paper’s panels, and two ready figures.</p>
+                        <p itemprop="text">Yes: Help › Sample Project opens a ready-made project to explore: twelve tables, their analyses, nineteen graphs sized as a paper’s panels, and two ready figures.</p>
                     </div>
                 </details>
 
@@ -171,7 +171,7 @@
                 <details id="reliable" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Can I trust the results?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">That was priority number one. Rather than rewriting statistics from scratch, Helix relies on tools that have proven themselves and are accepted by the scientific community: every result is computed by R, the reference for statistics, running inside the app through webR. Choosing R was the first decision, and Helix was built around it. On top of that, an automated test suite checks every analysis and graph against R, and against 36 certified datasets from the NIST (the U.S. National Institute of Standards and Technology), the reference used to validate statistical software.</p>
+                        <p itemprop="text">That was priority number one. Rather than rewriting statistics from scratch, Helix relies on tools that have proven themselves and are accepted by the scientific community: every result is computed by R, the reference for statistics, running inside the app through webR. Choosing R was the first decision, and Helix was built around it. On top of that, an automated test suite checks every analysis and graph against R, and against more than 30 certified datasets from the NIST (the U.S. National Institute of Standards and Technology), the reference used to validate statistical software.</p>
                     </div>
                 </details>
 
@@ -188,14 +188,14 @@
                 <details id="export" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">How do I export my graphs for a paper?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Export as PDF, SVG, PNG, JPEG or TIFF (at 150, 300 or 600 dpi), with a white or transparent background, or copy and paste the graph anywhere. PDFs are made by macOS: sharp at any size, with selectable text, at their true printed size. Graphs are drawn in Arial, so an exported SVG opens as drawn in Illustrator, Inkscape or Pixelmator. You can set exact sizes, or resize a graph by dragging an axis.</p>
+                        <p itemprop="text">Export as PDF, SVG, PNG, JPEG or TIFF (at 150, 300 or 600 dpi), with a white or transparent background, or copy and paste the graph anywhere. PDFs, on macOS only for now, are sharp at any size, with selectable text, and at their true printed size. Graphs are drawn in Arial, so an exported SVG opens as drawn in Illustrator, Inkscape or Pixelmator. You can set exact sizes, or resize a graph by dragging an axis.</p>
                     </div>
                 </details>
 
                 <details id="figures" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Can I make multi-panel figures?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Yes. A figure puts graphs from the whole project together on an A4 or Letter page, each one always up to date with its data. Add images next to them (a blot, a micrograph, a diagram), line everything up with magnets, draw panel letters, arrows and boxes, and export the page as PDF, SVG, PNG, JPEG or TIFF.</p>
+                        <p itemprop="text">Yes. A figure puts graphs from the whole project together on an A4 or Letter page, each one always up to date with its data. Add images next to them (a blot, a micrograph, a diagram), line everything up with magnets, draw panel letters, arrows and boxes, and export the page as SVG, PNG, JPEG or TIFF, or as PDF on macOS.</p>
                     </div>
                 </details>
 
@@ -209,7 +209,7 @@
                 <details id="same-look" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">Can I make all my graphs look the same?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Yes. Match gives a graph the look of another one, and you choose what it takes: colors, points, error bars, text, size… You can also make your own palettes (Series › Palette › New Palette…), and even your own gradients for heatmaps. They stay on your Mac, ready in every project, and you can keep a palette from a project a colleague sent you.</p>
+                        <p itemprop="text">Yes. Match gives a graph the look of another one, and you choose what it takes: colors, points, error bars, text, size… You can also make your own palettes (Series › Palette › New Palette…), and even your own gradients for heatmaps. They stay on your computer, ready in every project, and you can keep a palette from a project a colleague sent you.</p>
                     </div>
                 </details>
 
@@ -244,7 +244,7 @@
                 <details id="updates" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                     <summary itemprop="name">How do I update Helix?</summary>
                     <div class="answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Helix updates itself. It checks when it opens, asks before installing a new version, and relaunches with your projects. You can also check yourself with Helix › Check for Updates… See what changed in the <a href="https://github.com/mickaphd/Helix/releases">release notes</a>.</p>
+                        <p itemprop="text">Helix updates itself. It checks when it opens, asks before installing a new version, and relaunches with your projects. You can also check yourself with Helix › Check for Updates… The portable version for Windows is the exception: download the new one yourself. See what changed in the <a href="https://github.com/mickaphd/Helix/releases">release notes</a>.</p>
                     </div>
                 </details>
 

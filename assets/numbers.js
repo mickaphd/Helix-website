@@ -1,4 +1,11 @@
 // Helix in numbers: monthly installs and in-app updates, estimated from GitHub's public download counters.
+// What each file on GitHub counts as. A separate "-update.exe" would tell Windows updates from
+// installs, as .app.tar.gz does on macOS; without one, both download "-setup.exe".
+const FILES = {
+    macInstalls: /\.dmg$/, windowsInstalls: /-setup\.exe$|-portable\.zip$/,
+    macUpdates: /\.app\.tar\.gz$/, windowsUpdates: /-update\.exe$/,
+};
+
 const num = (n) => Math.round(n).toLocaleString('en-US');
 const monthKey = (t) => new Date(t).toISOString().slice(0, 7);
 const monthName = (key, long) => new Date(key + '-15').toLocaleDateString('en-US', long ? { month: 'long', year: 'numeric' } : { month: 'short' });
@@ -45,8 +52,12 @@ async function main() {
     const releases = (await response.json())
         .filter((r) => !r.draft && !r.prerelease)
         .map((r) => {
-            const count = (test) => r.assets.filter((a) => test(a.name)).reduce((s, a) => s + a.download_count, 0);
-            return { start: Date.parse(r.published_at), installs: count((n) => n.endsWith('.dmg')), updates: count((n) => n.endsWith('.app.tar.gz')) };
+            const count = (files) => r.assets.filter((a) => files.test(a.name)).reduce((s, a) => s + a.download_count, 0);
+            const counts = Object.fromEntries(Object.entries(FILES).map(([key, files]) => [key, count(files)]));
+            return {
+                start: Date.parse(r.published_at), ...counts,
+                installs: counts.macInstalls + counts.windowsInstalls, updates: counts.macUpdates + counts.windowsUpdates,
+            };
         })
         .sort((a, b) => a.start - b.start);
     releases.forEach((r, i) => { r.end = releases[i + 1]?.start ?? now; });
@@ -72,11 +83,13 @@ async function main() {
     const current = list.at(-1);
     const sum = (key) => releases.reduce((s, r) => s + r[key], 0);
 
+    const bySystem = (kind) => `${num(sum('mac' + kind))} on macOS · ${num(sum('windows' + kind))} on Windows`;
+
     document.getElementById('updated').textContent = new Date(now).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
     document.getElementById('installs').textContent = num(sum('installs'));
     document.getElementById('updates').textContent = num(sum('updates'));
-    document.getElementById('updates-note').textContent = `since November · ${num(current.updates)} this month`;
-    document.getElementById('installs-note').textContent = `since ${new Date(releases[0].start).toLocaleDateString('en-US', { month: 'long' })} · ${num(current.installs)} this month`;
+    document.getElementById('updates-note').textContent = `since November · ${num(current.updates)} this month\n${bySystem('Updates')}`;
+    document.getElementById('installs-note').textContent = `since ${new Date(releases[0].start).toLocaleDateString('en-US', { month: 'long' })} · ${num(current.installs)} this month\n${bySystem('Installs')}`;
 
     barChart(document.getElementById('installs-chart'), list.map((m) => ({ month: m.month, y: m.installs })),
         (d) => `${monthName(d.month, true)} · <b>${num(d.y)}</b> installs${d.month === current.month ? ' so far' : ''}`);
